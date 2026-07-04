@@ -1,0 +1,632 @@
+* {
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #080808; /* Deep dark background */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. HEADER & NAVIGATION BAR
+   ========================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 8%;
+    background: rgba(8, 8, 8, 0.85); /* Slight transparency */
+    backdrop-filter: blur(10px); /* Smooth frosted glass effect */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+header h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #f95353; /* Red logo color */
+    cursor: default;
+}
+
+nav a {
+    font-size: 1.1rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+/* Hover & Active States for Navbar Link */
+nav a:hover,
+nav a.active {
+    color: #f95353;
+}
+
+/* Underline effect for the active tab */
+nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background-color: #f95353;
+}
+
+/* ==========================================
+   3. HERO / HOME SECTION LAYOUT
+   ========================================== */
+.home {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    gap: 50px;
+}
+
+/* Left Side: Profile Image Layout */
+.home-img {
+    width: 450px;
+    height: 450px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Creates the large glowing red circle behind the anime character */
+.home-img::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #f95353 0%, #b32d2d 70%, transparent 100%);
+    border-radius: 50%;
+    z-index: -1;
+    
+}
+
+.home-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%; /* Keeps everything perfectly circular */
+}
+
+/* Right Side: Text Content Box */
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Accent color for "Alex" and job roles */
+.home-content h1 span,
+.typing-text span {
+    color: #f95353;
+}
+
+.home-content h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+
+.home-content p {
+    font-size: 1rem;
+    color: #cccccc;
+    line-height: 1.6;
+    margin: 20px 0 30px 0;
+    
+}
+
+/* ==========================================
+   4. SOCIAL MEDIA ICONS
+   ========================================== */
+.social-icons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: 2px solid #f95353;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #f95353;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover animation mimicking the screenshot look */
+.social-icons a:hover {
+    background: #f95353;
+    color: #080808;
+    box-shadow: 0 0 15px #f95353;
+    transform: translateY(-5px);
+}
+
+/* ==========================================
+   5. "HIRE ME" CTA BUTTON
+   ========================================== */
+.danger {
+    display: inline-block;
+    padding: 12px 35px;
+    background: transparent;
+    border: 2px solid #f95353;
+    border-radius: 30px;
+    color: #f95353;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.danger:hover {
+    background: #f95353;
+    color: #080808;
+    box-shadow: 0 0 25px rgba(249, 83, 83, 0.6);
+}
+
+/*About section*/
+.about{
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 50px;
+    min-height: 100vh;
+    padding: 0 8%;
+    scroll-margin-top: 90px;
+    row-gap: 30px;
+
+}
+
+.about h1{
+    color: lightcoral;
+    text-decoration: underline;
+}
+
+#about p {
+    text-align: center;       
+    max-width: 800px;        
+    margin-left: auto;        
+    margin-right: auto;       
+    line-height: 1.8;         
+    color: #ccc;
+           
+}
+.about-img{
+    
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 450px;
+    height: auto;
+    align-items: center;
+    margin-bottom: 30px;
+
+}
+.about-img img{
+    height: 70%;
+    width: 70%;
+    object-fit: cover;
+    border-radius: 50%;
+    
+}
+
+.about-me{
+    padding-top: 20px;
+    max-width: 80%;
+    
+}
+
+
+.tabs-container {
+    max-width: 600px;
+    margin: 0 auto;
+    
+}
+
+/* Tab Navigation Headers */
+.tab-navigation {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #222; /* Subtle divider line */
+    padding-bottom: 10px;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    color: #ababab;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.tab-link:hover {
+    color: #fff;
+}
+
+/* Red Active Indicator Line */
+.tab-link.active {
+    color: #fff;
+}
+
+.tab-link.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -12px; /* Positions it perfectly on the navigation border */
+    width: 100%;
+    height: 3px;
+    background-color: #ff3c5f; /* Accent red color */
+    border-radius: 2px;
+}
+
+/* Tab Content Visibility Logic */
+.tab-content {
+    display: none; /* Hides non-active content sections */
+}
+
+.tab-content.active-content {
+    display: block; /* Shows active content section */
+}
+
+
+
+.date-range {
+    color: #ff3c5f; /* Accent red for dates */
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.description {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   6. RESPONSIVE ADJUSTMENTS (For Tablets & Mobile)
+   ========================================== */
+@media (max-width: 992px) {
+    /* Change header layout from a row to a stacked column */
+    header {
+        position: relative; /* Changing from fixed stops it from blocking content */
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        background: #080808;
+    }
+
+    /* Remove the large left margin on links and distribute them nicely */
+    nav {
+        display: flex;
+        flex-wrap: wrap; /* Allows links to drop to a new line gracefully if needed */
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 0; /* Clears the 35px spacing that broke the row */
+        font-size: 1rem;
+    }
+
+    /* Flip the home section to stack vertically */
+    .home {
+        flex-direction: column; /* Puts text first, image second */
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding-top: 30px;
+        min-height: auto;
+        gap: 35px;
+    }
+
+    /* Shrink the headings slightly so they don't break onto awkward lines */
+    .home-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .home-content h3 {
+        font-size: 1.5rem;
+    }
+
+    /* Space out the description and center elements */
+    .home-content p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+    /* Shrink the glowing image container so it fits small mobile frames */
+    .home-img {
+        width: 280px;
+        height: 280px;
+        margin-top: 20px;
+    }
+}
+
+
+
+
+/*project section */
+
+
+.projects {
+
+text-align: center;
+margin-top: auto;
+margin-bottom: 100px;
+gap: 50px;
+}
+
+.projects h1{
+    text-decoration: underline;
+    color: lightcoral;
+    margin-bottom: 100px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* card */
+/* Custom styles to match the reference design perfectly */
+     
+.card-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 100px;
+}
+
+.card{
+    
+    width: 300px;
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+    margin: 20px;
+}
+
+
+.card img{
+    width: 100%;
+    height: auto;
+}
+
+.card-content{
+    font-size: 16px;
+    margin-bottom: 10px;
+    
+    
+}
+.card-content h1{
+    margin-bottom: 2px;
+    color: darkblue;
+}
+
+.card-content p{
+    color: black;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.card-content .btn{
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: lightgray;
+    text-decoration: none;
+    border-radius: 4px;
+     margin-top: 16px;
+
+}
+
+/*contact section*/
+.contact{
+    font-family: 'outfit';
+    
+    
+}
+.contact-container{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.contact-left{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+
+
+}
+
+.contact-left-title h2{
+    font-weight: 600;
+    color: pink;
+    font-size: 40px;
+
+}
+.contact-left-title hr{
+    border: none;
+    width: 120px;
+    height: 5px;
+    background-color: pink;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-input{
+    width: 400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #666;
+    border-radius: 50px;
+}
+.contact-left textarea{
+    height: 140px;
+    padding-top: 15px;
+    border-radius: 20px;
+
+}
+.contact-input:focus{
+    border: 2px solid orange;
+
+}
+.contact-input ::placeholder{
+    color: #080808;
+}
+.contact-left button{
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: white;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(270deg,#ff994f,red);
+   cursor: pointer;
+
+}
+.contact-left button img{
+    height: 15px;
+}
+.contact-right img{
+    width: 500px;
+}
+ @media (max-width:800px) {
+    .contact-input{
+        width: 80vw;
+    }
+    .contact-right{
+        display: none;
+    }
+ } 
+
+ /*buttons */
+ /* Container to organize buttons nicely */
+.contact-buttons-container {
+    display: flex;
+    flex-direction: column; /* Stacks them like the screenshot; change to 'row' if you want them side-by-side */
+    align-items: center;
+    gap: 16px; /* Clean spacing between buttons */
+    margin-top: 30px;
+}
+
+/* Base button style mimicking your Facebook button */
+.contact-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Space between the icon and text */
+    width: 280px; /* Uniform width for perfect symmetry */
+    padding: 14px 24px;
+    border-radius: 30px; /* Smooth pill shape */
+    
+    /* That exact vibrant orange-to-red gradient background */
+    background: linear-gradient(90deg, #ff0000 0%, #ff8c42 100%);
+    
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Subtle hover effects to make it feel responsive */
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+    color: #ffffff; /* Ensures text stays white on hover */
+}
+
+/* Icon scaling adjustments */
+.contact-btn i {
+    font-size: 1.2rem;
+}
